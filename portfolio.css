@@ -1,0 +1,186 @@
+/* ============================================================
+   Jess Powell — CV & Portfolio System
+   Shared design tokens + base styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* ---- Brand palette (nature-grounded) ---- */
+  --charcoal:   #1A1A1A;   /* primary dark / text */
+  --forest:     #1B4A40;   /* deep teal-green — headings, key highlights */
+  --teal:       #1E9E89;   /* brighter teal — CTAs, active, metrics */
+  --mist:       #ECF1F0;   /* light surface / page bg */
+  --sage:       #9FB3A7;   /* muted sage — tags, secondary labels */
+  --slate:      #647472;   /* mid grey — borders, secondary text */
+
+  /* derived */
+  --mist-deep:  #DEE7E5;
+  --sage-soft:  #E4EAE6;
+  --forest-soft:#23574B;
+  --hairline:   #D6DEDC;
+  --slate-soft: #8A9794;
+
+  /* semantic */
+  --bg:            #FFFFFF;   /* --bg/elevated */
+  --bg-page:       #ECF1F0;   /* viewport behind the sheet */
+  --ink:           #1A1A1A;   /* --bg/on-surface */
+  --ink-2:         #3A4441;
+  --bg-inverse:    #1A1A1A;   /* --bg/inverse */
+  --ink-inverse:   #FFFFFF;   /* --bg/on-inverse */
+
+  /* ---- Spacing scale (Figma vars) ---- */
+  --xs: 4px;
+  --sm: 8px;
+  --md: 16px;
+  --lg: 24px;
+  --xl: 32px;
+  --2xl: 40px;
+  --3xl: 56px;
+
+  /* ---- Type ---- */
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --overline-track: 0.22em;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   A4 sheet
+   ============================================================ */
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--bg);
+  margin: 24px auto;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(26,26,26,.12), 0 1px 3px rgba(26,26,26,.08);
+  overflow: hidden;
+}
+
+/* ============================================================
+   Typography primitives
+   ============================================================ */
+.overline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: var(--overline-track);
+  color: var(--slate);
+  margin: 0;
+}
+.overline--teal  { color: var(--teal); }
+.overline--forest{ color: var(--forest); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; }
+
+.caption {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--slate);
+}
+
+/* section header used across docs */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--md);
+  margin-bottom: var(--md);
+}
+.section-head .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+/* tags */
+.tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--forest);
+  background: var(--sage-soft);
+  border: 1px solid var(--mist-deep);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+
+a { color: var(--teal); text-decoration: none; }
+
+/* ============================================================
+   Cross-document nav (screen only)
+   ============================================================ */
+.docnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px;
+  background: rgba(26,26,26,.92);
+  backdrop-filter: blur(8px);
+}
+.docnav .brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  margin-right: auto;
+}
+.docnav a {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.62);
+  padding: 6px 12px;
+  border-radius: 7px;
+  transition: background .15s, color .15s;
+}
+.docnav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.docnav a.active { color: var(--charcoal); background: var(--teal); }
+
+.docnav + .doc-body { padding-top: 52px; }
+
+/* ============================================================
+   Print
+   ============================================================ */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff; }
+  .docnav, .docnav + .doc-body { padding-top: 0; }
+  .docnav, .no-print { display: none !important; }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    width: 210mm;
+    min-height: 297mm;
+  }
+  .sheet:last-child { page-break-after: auto; }
+}

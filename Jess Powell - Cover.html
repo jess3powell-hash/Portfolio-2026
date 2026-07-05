@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jess Powell — Portfolio Cover</title>
+<link rel="stylesheet" href="portfolio.css">
+<script src="image-slot.js"></script>
+<style>
+  .cover .sheet {
+    background: var(--charcoal);
+    color: #fff;
+    padding: 18mm 16mm 15mm;
+    display: flex;
+    flex-direction: column;
+  }
+  /* faint grid texture */
+  .cover .sheet::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .cover .inner { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-kicker { display: flex; align-items: center; gap: 10px; }
+  .cover-kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .cover-kicker .overline { color: rgba(255,255,255,.6); }
+
+  /* brand swatches — nod to style guide ellipses */
+  .swatches { display: flex; gap: 7px; }
+  .swatches span { width: 13px; height: 13px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+
+  .cover-hero { margin-top: auto; }
+  .cover-photo-row { display: flex; align-items: flex-end; gap: var(--xl); margin-bottom: var(--xl); }
+  image-slot { box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+
+  .cover-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 76px;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .cover-name .l2 { color: var(--teal); }
+  .cover-role {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    color: rgba(255,255,255,.8);
+    margin-top: 18px;
+    letter-spacing: 0.005em;
+  }
+  .cover-role .sep { color: var(--sage); padding: 0 8px; }
+
+  .cover-tagline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #fff;
+    max-width: 78%;
+    margin: var(--xl) 0 0;
+    padding-left: var(--md);
+    border-left: 2px solid var(--teal);
+  }
+
+  /* index */
+  .cover-index {
+    margin-top: var(--3xl);
+    border-top: 1px solid rgba(255,255,255,.14);
+    padding-top: var(--lg);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--md) var(--xl);
+  }
+  .idx-item { display: flex; gap: var(--md); align-items: baseline; }
+  .idx-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--teal);
+    min-width: 26px;
+  }
+  .idx-title { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: #fff; }
+  .idx-desc { font-size: 11.5px; color: rgba(255,255,255,.55); margin-top: 2px; }
+
+  .cover-foot {
+    margin-top: auto;
+    padding-top: var(--xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    line-height: 1.7;
+  }
+  .cover-foot a { color: rgba(255,255,255,.7); }
+  .cover-foot .loc { color: var(--teal); font-weight: 500; }
+</style>
+</head>
+<body class="cover">
+
+<nav class="docnav no-print">
+  <span class="brand">Jess Powell</span>
+  <a href="Jess Powell — Cover.html" class="active">Cover</a>
+  <a href="Jess Powell — CV.html">CV</a>
+  <a href="Jess Powell — Case Studies.html">Case Studies</a>
+</nav>
+
+<div class="doc-body">
+<section class="sheet" data-screen-label="Portfolio Cover">
+  <div class="inner">
+    <div class="cover-top">
+      <div class="cover-kicker">
+        <span class="dot"></span>
+        <span class="overline">Design Portfolio · 2026</span>
+      </div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:var(--forest)"></span>
+        <span style="background:var(--teal)"></span>
+        <span style="background:var(--mist)"></span>
+        <span style="background:var(--sage)"></span>
+        <span style="background:var(--slate)"></span>
+      </div>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-photo-row">
+        <image-slot id="cover-headshot" style="width:128px;height:128px" shape="circle" placeholder="Drop headshot"></image-slot>
+        <div>
+          <h1 class="cover-name">Jess<br><span class="l2">Powell</span></h1>
+        </div>
+      </div>
+      <div class="cover-role">Design System Lead <span class="sep">·</span> Design Operations <span class="sep">·</span> Senior Product Designer</div>
+      <p class="cover-tagline">Building design systems that scale, teams that believe in them, and workflows that work smarter.</p>
+    </div>
+
+    <div class="cover-index">
+      <div class="idx-item">
+        <span class="idx-num">01</span>
+        <div>
+          <div class="idx-title">Curriculum Vitae</div>
+          <div class="idx-desc">9 years, impact metrics &amp; experience</div>
+        </div>
+      </div>
+      <div class="idx-item">
+        <span class="idx-num">02</span>
+        <div>
+          <div class="idx-title">Paragon Design System &amp; AI DesignOps</div>
+          <div class="idx-desc">MTN Group</div>
+        </div>
+      </div>
+      <div class="idx-item">
+        <span class="idx-num">03</span>
+        <div>
+          <div class="idx-title">DStv Design System Migration</div>
+          <div class="idx-desc">MultiChoice</div>
+        </div>
+      </div>
+      <div class="idx-item">
+        <span class="idx-num">04</span>
+        <div>
+          <div class="idx-title">Sasfin Digital Ecosystem &amp; Nike Shapa</div>
+          <div class="idx-desc">Sasfin · Nike</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <div>
+        <div class="loc">Johannesburg, South Africa</div>
+        <div><a href="mailto:jess3powell@gmail.com">jess3powell@gmail.com</a> &nbsp;·&nbsp; (+27) 082 622 2974</div>
+      </div>
+      <div style="text-align:right; font-family:var(--font-display); font-weight:600; letter-spacing:0.18em; text-transform:uppercase; font-size:10px; color:rgba(255,255,255,.4);">Selected Work</div>
+    </div>
+  </div>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jess Powell — CV</title>
+<link rel="stylesheet" href="portfolio.css">
+<style>
+  /* ---------- CV-specific ---------- */
+  .cv { color: var(--ink); }
+  .cv .sheet { padding: 16mm 15mm 14mm; display: flex; flex-direction: column; }
+
+  /* Header */
+  .cv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--lg); }
+  .cv-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+  }
+  .cv-title {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13.5px;
+    color: var(--forest);
+    margin-top: 8px;
+    letter-spacing: 0.005em;
+  }
+  .cv-title .sep { color: var(--sage); padding: 0 6px; }
+  .cv-contact {
+    text-align: right;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--slate);
+  }
+  .cv-contact a { color: var(--slate); }
+  .cv-contact .loc { color: var(--forest); font-weight: 500; }
+
+  .cv-rule { height: 2px; background: var(--teal); margin: 14px 0 0; border-radius: 2px; }
+
+  .cv-tagline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--forest);
+    margin: 14px 0 0;
+    max-width: 86%;
+  }
+
+  /* Metrics panel — dark charcoal emphasis block */
+  .metrics {
+    margin-top: var(--lg);
+    background: var(--charcoal);
+    color: #fff;
+    border-radius: 14px;
+    padding: var(--lg) var(--xl);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--md) var(--xl);
+  }
+  .metric { position: relative; padding-left: 16px; }
+  .metric::before {
+    content: ""; position: absolute; left: 0; top: 5px; bottom: 5px;
+    width: 3px; border-radius: 2px; background: var(--teal);
+  }
+  .metric .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 1;
+    color: var(--teal);
+    letter-spacing: -0.01em;
+  }
+  .metric .desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.35;
+    color: rgba(255,255,255,.72);
+    margin-top: 7px;
+  }
+
+  /* generic content section */
+  .cv-section { margin-top: var(--lg); }
+  .profile-text {
+    font-size: 12px;
+    line-height: 1.62;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 100%;
+  }
+  .profile-text strong { color: var(--charcoal); font-weight: 600; }
+
+  /* competencies */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px var(--xl);
+  }
+  .comp-item {
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink-2);
+    padding-left: 16px;
+    position: relative;
+  }
+  .comp-item::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--sage);
+  }
+
+  /* ---------- Experience (page 2) ---------- */
+  .role { margin-bottom: 15px; break-inside: avoid; }
+  .role-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--md); }
+  .role-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--charcoal);
+    letter-spacing: -0.01em;
+  }
+  .role-co { color: var(--teal); font-weight: 600; }
+  .role-dates {
+    font-size: 10.5px;
+    color: var(--slate);
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+    font-weight: 500;
+  }
+  .role-context {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--slate);
+    margin: 2px 0 6px;
+  }
+  .bullets { list-style: none; margin: 6px 0 0; padding: 0; }
+  .bullets li {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .bullets li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 5px; height: 5px; border-radius: 1px;
+    background: var(--teal);
+  }
+  .bullets li strong { color: var(--forest); font-weight: 600; }
+
+  /* lower split: education + tools */
+  .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--xl); margin-top: var(--lg); }
+  .edu-item { margin-bottom: 11px; }
+  .edu-item .deg { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; color: var(--charcoal); }
+  .edu-item .org { font-size: 11px; color: var(--slate); margin-top: 1px; }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .page-foot {
+    margin-top: auto;
+    padding-top: var(--md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate-soft);
+  }
+  .page-foot .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--sage); }
+</style>
+</head>
+<body class="cv">
+
+<nav class="docnav no-print">
+  <span class="brand">Jess Powell</span>
+  <a href="Jess Powell — Cover.html">Cover</a>
+  <a href="Jess Powell — CV.html" class="active">CV</a>
+  <a href="Jess Powell — Case Studies.html">Case Studies</a>
+</nav>
+
+<div class="doc-body">
+
+<!-- ============ PAGE 1 ============ -->
+<section class="sheet" data-screen-label="CV — Page 1">
+  <header class="cv-head">
+    <div>
+      <div class="cv-name">Jess Powell</div>
+      <div class="cv-title">Design System Lead <span class="sep">·</span> Design Operations <span class="sep">·</span> Senior Product Designer</div>
+    </div>
+    <div class="cv-contact">
+      <div class="loc">Johannesburg, SA</div>
+      <div><a href="mailto:jess3powell@gmail.com">jess3powell@gmail.com</a></div>
+      <div>(+27) 082 622 2974</div>
+    </div>
+  </header>
+  <div class="cv-rule"></div>
+
+  <p class="cv-tagline">Building design systems that scale, teams that believe in them, and workflows that work smarter.</p>
+
+  <!-- Impact metrics -->
+  <div class="metrics" aria-label="Impact metrics">
+    <div class="metric"><div class="num">1.58M+</div><div class="desc">Component insertions in 12 months</div></div>
+    <div class="metric"><div class="num">0.14%</div><div class="desc">Detachment rate across 19 teams</div></div>
+    <div class="metric"><div class="num">35 teams</div><div class="desc">Actively consuming the design system</div></div>
+    <div class="metric"><div class="num">900+</div><div class="desc">Components across 16 markets</div></div>
+    <div class="metric"><div class="num">~24 hrs</div><div class="desc">Saved in a single automated session</div></div>
+    <div class="metric"><div class="num">8+</div><div class="desc">Reusable AI workflows created</div></div>
+  </div>
+
+  <!-- Profile -->
+  <div class="cv-section">
+    <div class="section-head">
+      <span class="section-title">Professional Profile</span>
+      <span class="rule"></span>
+    </div>
+    <p class="profile-text">Design System Lead and Senior Product Designer with <strong>9 years of experience</strong> building scalable, governed design systems for complex multi-market environments. Currently leading <strong>Paragon 2.0</strong> — MTN Group's design system serving 35 product teams and 16 markets — with 1.58 million component insertions and a 0.14% detachment rate across 19 teams in 12 months. Pioneered AI-assisted design operations: restructured system architecture for machine readability, integrated Figma MCP, and operationalised an AI agent as a sprint team member. Brings equal strength in system strategy, governance, adoption, and people leadership.</p>
+  </div>
+
+  <!-- Competencies -->
+  <div class="cv-section">
+    <div class="section-head">
+      <span class="section-title">Core Competencies</span>
+      <span class="rule"></span>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-item">Design System Strategy &amp; Governance</div>
+      <div class="comp-item">Design Operations (DesignOps)</div>
+      <div class="comp-item">AI-Assisted Workflow Design</div>
+      <div class="comp-item">Token Architecture &amp; Theming</div>
+      <div class="comp-item">Component Architecture</div>
+      <div class="comp-item">Adoption &amp; Contribution Models</div>
+      <div class="comp-item">Multi-market / Multi-brand Scaling</div>
+      <div class="comp-item">Cross-functional Team Leadership</div>
+      <div class="comp-item">Stakeholder Management</div>
+      <div class="comp-item">Documentation &amp; Enablement</div>
+      <div class="comp-item">End-to-end Product Design</div>
+      <div class="comp-item">Accessibility &amp; Quality Standards</div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>Jess Powell — Curriculum Vitae</span>
+    <span class="dot"></span>
+    <span>Page 1 / 2</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="sheet" data-screen-label="CV — Page 2">
+  <div class="cv-section" style="margin-top:0;">
+    <div class="section-head">
+      <span class="section-title">Experience</span>
+      <span class="rule"></span>
+    </div>
+
+    <!-- Role 1 -->
+    <div class="role">
+      <div class="role-top">
+        <div class="role-title">Design System Lead &amp; DesignOps Manager <span class="role-co">· Accenture Song / MTN Group</span></div>
+        <div class="role-dates">Feb 2024 – Present</div>
+      </div>
+      <ul class="bullets">
+        <li>Grew Paragon adoption from zero to <strong>35 consuming product teams</strong> — 1.58M+ component insertions, 0.14% detachment rate, and 50,000+ weekly inserts across 19 teams.</li>
+        <li>Conceived and delivered an <strong>AI readiness programme</strong> — restructuring token architecture, implementing Figma MCP, and staffing an AI agent as a sprint team member to execute migration, documentation, and audit work at scale.</li>
+        <li>Automated <strong>935 variant renames across 72 component sets</strong> in a single session (~24 hrs saved); resolved 109+ stale variable bindings programmatically.</li>
+        <li>Built <strong>8+ reusable AI-powered skills</strong> (variable rebinding, component migration, documentation generation) creating compounding efficiency gains every sprint.</li>
+        <li>Managed 2 designers and 3 developers; ran standups, 1:1s, sprint planning, and stakeholder presentations; previously guided ~10 development interns.</li>
+        <li>Drove the <strong>Paragon 2.0 ground-up rebuild</strong> following 1.0 usage learnings — improving token architecture, component structure, documentation, and the developer pipeline.</li>
+      </ul>
+    </div>
+
+    <!-- Role 2 -->
+    <div class="role">
+      <div class="role-top">
+        <div class="role-title">Senior Product Designer <span class="role-co">· Accenture Song / MTN South Africa</span></div>
+        <div class="role-dates">Jan 2023 – Jan 2024</div>
+      </div>
+      <ul class="bullets">
+        <li>Designed customer-facing features across MTN's digital self-service products, shipping end-to-end flows in partnership with product and engineering.</li>
+        <li>Contributed foundational components and patterns that seeded the Paragon design system.</li>
+      </ul>
+    </div>
+
+    <!-- Role 3 -->
+    <div class="role">
+      <div class="role-top">
+        <div class="role-title">Senior Product Designer <span class="role-co">· Accenture Song / MultiChoice DStv</span></div>
+        <div class="role-dates">Oct 2021 – Aug 2022</div>
+      </div>
+      <ul class="bullets">
+        <li>Led the DStv design system migration, consolidating fragmented UI into a governed, reusable component library.</li>
+        <li>Partnered with engineering to align design tokens with the production codebase and reduce design-to-dev drift.</li>
+      </ul>
+    </div>
+
+    <!-- Role 4 -->
+    <div class="role">
+      <div class="role-top">
+        <div class="role-title">Senior Product Designer <span class="role-co">· Accenture Song / Nike</span></div>
+        <div class="role-dates">Mar 2020 – Oct 2021</div>
+      </div>
+      <ul class="bullets">
+        <li>Designed the <strong>Nike Shapa Soweto</strong> community experience — translating brand energy into an accessible, locally-grounded product.</li>
+        <li>Ran research and prototyping cycles to validate flows with community users before build.</li>
+      </ul>
+    </div>
+
+    <!-- Role 5 -->
+    <div class="role">
+      <div class="role-top">
+        <div class="role-title">UX/UI Designer &amp; Product Designer <span class="role-co">· King James Group</span></div>
+        <div class="role-dates">Nov 2018 – Nov 2022</div>
+      </div>
+      <ul class="bullets">
+        <li>Delivered product and campaign UX across multiple brand accounts, owning flows from concept through hi-fi design and handoff.</li>
+      </ul>
+    </div>
+
+    <!-- Role 6 -->
+    <div class="role">
+      <div class="role-top">
+        <div class="role-title">Digital Designer <span class="role-co">· King James Group</span></div>
+        <div class="role-dates">Mar 2017 – Oct 2018</div>
+      </div>
+      <ul class="bullets">
+        <li>Produced digital and interactive design work across web and social, building the craft foundation for a product-design career.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Education + Tools -->
+  <div class="split">
+    <div>
+      <div class="section-head">
+        <span class="section-title">Education &amp; Development</span>
+        <span class="rule"></span>
+      </div>
+      <div class="edu-item">
+        <div class="deg">BA Honours, Visual Communication</div>
+        <div class="org">University of Johannesburg</div>
+      </div>
+      <div class="edu-item">
+        <div class="deg">Design Systems &amp; DesignOps</div>
+        <div class="org">Continuous professional development</div>
+      </div>
+      <div class="edu-item">
+        <div class="deg">AI for Design &amp; Automation</div>
+        <div class="org">Self-directed — MCP, agentic workflows</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head">
+        <span class="section-title">Tools</span>
+        <span class="rule"></span>
+      </div>
+      <div class="tools-grid">
+        <span class="tag">Figma</span>
+        <span class="tag">FigJam</span>
+        <span class="tag">Figma MCP</span>
+        <span class="tag">Tokens Studio</span>
+        <span class="tag">Storybook</span>
+        <span class="tag">Zeroheight</span>
+        <span class="tag">Jira</span>
+        <span class="tag">Confluence</span>
+        <span class="tag">Claude / AI agents</span>
+        <span class="tag">Adobe CS</span>
+        <span class="tag">Miro</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>Jess Powell — Curriculum Vitae</span>
+    <span class="dot"></span>
+    <span>Page 2 / 2</span>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

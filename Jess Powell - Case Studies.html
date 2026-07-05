@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jess Powell — Case Studies</title>
+<link rel="stylesheet" href="portfolio.css">
+<script src="image-slot.js"></script>
+<style>
+  .cs .sheet { padding: 16mm 15mm 14mm; display: flex; flex-direction: column; }
+
+  /* header */
+  .cs-head { margin-bottom: var(--lg); }
+  .cs-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .cs-eyebrow .no {
+    font-family: var(--font-display); font-weight: 700; font-size: 13px;
+    color: var(--teal); letter-spacing: 0.05em;
+  }
+  .cs-eyebrow .client { color: var(--slate); }
+  .cs-title {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 33px; line-height: 1.04; letter-spacing: -0.02em;
+    color: var(--charcoal); max-width: 92%;
+  }
+  .cs-meta {
+    display: grid; grid-template-columns: 1.5fr 0.9fr 1.4fr; margin-top: 14px;
+  }
+  .cs-meta .mi { display: flex; flex-direction: column; gap: 3px; padding-right: var(--lg); }
+  .cs-meta .mi + .mi { padding-left: var(--lg); border-left: 1px solid var(--hairline); }
+  .cs-meta .ml { font-family: var(--font-body); font-weight: 300; font-size: 9.5px; text-transform: uppercase; letter-spacing: var(--overline-track); color: var(--slate); }
+  .cs-meta .mv { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; color: var(--forest); }
+  .cs-head-rule { height: 2px; background: var(--teal); margin-top: 16px; width: 56px; border-radius: 2px; }
+
+  /* two-col block */
+  .cs-cols { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: var(--xl); margin-bottom: var(--lg); }
+  .cs-block .lbl {
+    font-family: var(--font-display); font-weight: 700; font-size: 12px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .cs-problem p { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+  .cs-did ul { list-style: none; margin: 0; padding: 0; }
+  .cs-did li {
+    font-size: 12px; line-height: 1.5; color: var(--ink-2);
+    padding-left: 18px; position: relative; margin-bottom: 7px;
+  }
+  .cs-did li::before {
+    content: ""; position: absolute; left: 0; top: 6px;
+    width: 6px; height: 6px; border-radius: 1px; background: var(--teal);
+  }
+  .cs-did li strong { color: var(--forest); font-weight: 600; }
+
+  /* visual placeholder */
+  .cs-visual {
+    margin-bottom: var(--lg);
+  }
+  .cs-visual image-slot {
+    width: 100%; height: 178px; display: block;
+    background: var(--mist);
+    box-shadow: inset 0 0 0 1.5px var(--teal);
+  }
+  .cs-visual .cap {
+    font-size: 10px; color: var(--slate-soft); margin-top: 7px;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* outcomes band */
+  .cs-outcomes {
+    background: var(--charcoal); color: #fff; border-radius: 14px;
+    padding: var(--lg) var(--xl);
+  }
+  .cs-outcomes .lbl {
+    font-family: var(--font-display); font-weight: 700; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal);
+    margin-bottom: var(--md);
+  }
+  .oc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--lg) var(--xl); }
+  .oc { padding-left: 14px; position: relative; }
+  .oc::before { content:""; position:absolute; left:0; top:3px; bottom:3px; width:3px; border-radius:2px; background:var(--teal); }
+  .oc .num { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1; color: #fff; letter-spacing: -0.01em; }
+  .oc .lab { font-size: 10.5px; line-height: 1.35; color: rgba(255,255,255,.68); margin-top: 6px; }
+  .oc-grid.three { grid-template-columns: repeat(3, 1fr); }
+
+  /* tools */
+  .cs-tools { margin-top: auto; padding-top: var(--lg); display: flex; align-items: center; gap: var(--md); flex-wrap: wrap; }
+  .cs-tools .tl { font-family: var(--font-body); font-weight:300; font-size: 9.5px; text-transform: uppercase; letter-spacing: var(--overline-track); color: var(--slate); }
+  .cs-tools .tags { display: flex; gap: 7px; flex-wrap: wrap; }
+  .cs-tools .tag { color: var(--slate); background: #fff; border-color: var(--hairline); }
+</style>
+</head>
+<body class="cs">
+
+<nav class="docnav no-print">
+  <span class="brand">Jess Powell</span>
+  <a href="Jess Powell — Cover.html">Cover</a>
+  <a href="Jess Powell — CV.html">CV</a>
+  <a href="Jess Powell — Case Studies.html" class="active">Case Studies</a>
+</nav>
+
+<div class="doc-body">
+
+<!-- ===================== CASE 01 ===================== -->
+<section class="sheet" data-screen-label="Case Study 01 — Paragon (MTN Group)">
+  <div class="cs-head">
+    <div class="cs-eyebrow">
+      <span class="no">01</span>
+      <span class="overline client">MTN Group · Design System &amp; AI DesignOps</span>
+    </div>
+    <h1 class="cs-title">Paragon Design System &amp; AI&nbsp;DesignOps</h1>
+    <div class="cs-meta">
+      <div class="mi"><span class="ml">Role</span><span class="mv">Design System Lead &amp; DesignOps Manager</span></div>
+      <div class="mi"><span class="ml">Period</span><span class="mv">Feb 2024 – Present</span></div>
+      <div class="mi"><span class="ml">Scale</span><span class="mv">35 teams · 16 markets · 900+ components</span></div>
+    </div>
+    <div class="cs-head-rule"></div>
+  </div>
+
+  <div class="cs-cols">
+    <div class="cs-block cs-problem">
+      <div class="lbl">The Problem</div>
+      <p>MTN Group's product design was fragmented across 16 markets and dozens of teams — duplicated effort, inconsistent customer experiences, and slow delivery. There was no shared system, no governance, and no infrastructure to scale design decisions across the group.</p>
+    </div>
+    <div class="cs-block cs-did">
+      <div class="lbl">What I Did</div>
+      <ul>
+        <li>Built <strong>Paragon from zero</strong> — token architecture, component library, governance model, and contribution framework.</li>
+        <li>Stood up <strong>DesignOps infrastructure</strong>: adoption tracking, a shared memory workspace, and open-door designer sessions.</li>
+        <li>Led the <strong>Paragon 2.0 ground-up rebuild</strong>, informed by 1.0 usage data and developer-pipeline learnings.</li>
+        <li>Pioneered AI-assisted operations — restructured tokens for machine readability, integrated <strong>Figma MCP</strong>, and staffed an AI agent as a sprint team member.</li>
+        <li>Created <strong>8+ reusable AI skills</strong> for variable rebinding, component migration, and documentation generation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cs-visual">
+    <image-slot id="cs1-visual" placeholder="Drop Paragon system / library screenshot"></image-slot>
+    <div class="cap">Figure — Paragon component library &amp; governance dashboard</div>
+  </div>
+
+  <div class="cs-outcomes">
+    <div class="lbl">Key Outcomes</div>
+    <div class="oc-grid">
+      <div class="oc"><div class="num">1.58M+</div><div class="lab">Component insertions in 12 months</div></div>
+      <div class="oc"><div class="num">0.14%</div><div class="lab">Detachment rate across 19 teams</div></div>
+      <div class="oc"><div class="num">35</div><div class="lab">Teams actively consuming the system</div></div>
+      <div class="oc"><div class="num">~24 hrs</div><div class="lab">Saved in a single automated session</div></div>
+    </div>
+  </div>
+
+  <div class="cs-tools">
+    <span class="tl">Tools</span>
+    <div class="tags">
+      <span class="tag">Figma</span>
+      <span class="tag">Figma MCP</span>
+      <span class="tag">Tokens Studio</span>
+      <span class="tag">Claude / AI agents</span>
+      <span class="tag">Zeroheight</span>
+      <span class="tag">Jira</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CASE 02 ===================== -->
+<section class="sheet" data-screen-label="Case Study 02 — DStv Migration (MultiChoice)">
+  <div class="cs-head">
+    <div class="cs-eyebrow">
+      <span class="no">02</span>
+      <span class="overline client">MultiChoice · Design System Migration</span>
+    </div>
+    <h1 class="cs-title">DStv Design System Migration</h1>
+    <div class="cs-meta">
+      <div class="mi"><span class="ml">Role</span><span class="mv">Senior Product Designer</span></div>
+      <div class="mi"><span class="ml">Period</span><span class="mv">Oct 2021 – Aug 2022</span></div>
+      <div class="mi"><span class="ml">Scale</span><span class="mv">DStv digital products</span></div>
+    </div>
+    <div class="cs-head-rule"></div>
+  </div>
+
+  <div class="cs-cols">
+    <div class="cs-block cs-problem">
+      <div class="lbl">The Problem</div>
+      <p>DStv's digital products had grown organically into fragmented, inconsistent UI with heavy duplication. Designers rebuilt the same patterns repeatedly, and design-to-development handoff was lossy and slow.</p>
+    </div>
+    <div class="cs-block cs-did">
+      <div class="lbl">What I Did</div>
+      <ul>
+        <li>Audited the existing UI and <strong>consolidated it into a governed component library</strong>.</li>
+        <li>Defined a <strong>token foundation aligned to the production codebase</strong> to reduce drift.</li>
+        <li>Migrated legacy screens onto the new system, page by page.</li>
+        <li>Partnered closely with engineering to make handoff predictable and consistent.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cs-visual">
+    <image-slot id="cs2-visual" placeholder="Drop DStv before/after or component screenshot"></image-slot>
+    <div class="cap">Figure — Before / after migration onto the unified component library</div>
+  </div>
+
+  <div class="cs-outcomes">
+    <div class="lbl">Key Outcomes</div>
+    <div class="oc-grid three">
+      <div class="oc"><div class="num">1</div><div class="lab">Single source of truth established for DStv UI</div></div>
+      <div class="oc"><div class="num">↓ Drift</div><div class="lab">Reduced design-to-dev inconsistency</div></div>
+      <div class="oc"><div class="num">Faster</div><div class="lab">More consistent, repeatable delivery</div></div>
+    </div>
+  </div>
+
+  <div class="cs-tools">
+    <span class="tl">Tools</span>
+    <div class="tags">
+      <span class="tag">Figma</span>
+      <span class="tag">Storybook</span>
+      <span class="tag">Jira</span>
+      <span class="tag">Confluence</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CASE 03 ===================== -->
+<section class="sheet" data-screen-label="Case Study 03 — Sasfin Digital Ecosystem">
+  <div class="cs-head">
+    <div class="cs-eyebrow">
+      <span class="no">03</span>
+      <span class="overline client">Sasfin · Digital Banking Ecosystem</span>
+    </div>
+    <h1 class="cs-title">Sasfin Digital Ecosystem</h1>
+    <div class="cs-meta">
+      <div class="mi"><span class="ml">Role</span><span class="mv">Senior Product Designer</span></div>
+      <div class="mi"><span class="ml">Period</span><span class="mv">To confirm</span></div>
+      <div class="mi"><span class="ml">Scale</span><span class="mv">Business &amp; personal banking</span></div>
+    </div>
+    <div class="cs-head-rule"></div>
+  </div>
+
+  <div class="cs-cols">
+    <div class="cs-block cs-problem">
+      <div class="lbl">The Problem</div>
+      <p>Sasfin needed a cohesive digital ecosystem spanning business and personal banking. Fragmented products created friction for clients managing finances across multiple channels, with no consistent design language tying the experience together.</p>
+    </div>
+    <div class="cs-block cs-did">
+      <div class="lbl">What I Did</div>
+      <ul>
+        <li>Designed <strong>end-to-end flows</strong> across the digital banking ecosystem.</li>
+        <li>Established <strong>consistent UI patterns</strong> across products and touchpoints.</li>
+        <li>Ran research and prototyping cycles to validate flows before build.</li>
+        <li>Partnered with stakeholders to align product, brand, and compliance needs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cs-visual">
+    <image-slot id="cs3-visual" placeholder="Drop Sasfin product screenshots"></image-slot>
+    <div class="cap">Figure — Cross-channel banking flows &amp; shared UI patterns</div>
+  </div>
+
+  <div class="cs-outcomes">
+    <div class="lbl">Key Outcomes</div>
+    <div class="oc-grid three">
+      <div class="oc"><div class="num">Unified</div><div class="lab">Cohesive experience across channels</div></div>
+      <div class="oc"><div class="num">↓ Friction</div><div class="lab">Smoother client journeys end-to-end</div></div>
+      <div class="oc"><div class="num">Scalable</div><div class="lab">Reusable patterns for future products</div></div>
+    </div>
+  </div>
+
+  <div class="cs-tools">
+    <span class="tl">Tools</span>
+    <div class="tags">
+      <span class="tag">Figma</span>
+      <span class="tag">Maze</span>
+      <span class="tag">Miro</span>
+      <span class="tag">Adobe CS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CASE 04 ===================== -->
+<section class="sheet" data-screen-label="Case Study 04 — Nike Shapa Soweto">
+  <div class="cs-head">
+    <div class="cs-eyebrow">
+      <span class="no">04</span>
+      <span class="overline client">Nike · Community Product</span>
+    </div>
+    <h1 class="cs-title">Nike Shapa Soweto</h1>
+    <div class="cs-meta">
+      <div class="mi"><span class="ml">Role</span><span class="mv">Senior Product Designer</span></div>
+      <div class="mi"><span class="ml">Period</span><span class="mv">Mar 2020 – Oct 2021</span></div>
+      <div class="mi"><span class="ml">Scale</span><span class="mv">Community movement programme</span></div>
+    </div>
+    <div class="cs-head-rule"></div>
+  </div>
+
+  <div class="cs-cols">
+    <div class="cs-block cs-problem">
+      <div class="lbl">The Problem</div>
+      <p>Nike wanted to grow participation in Soweto through a community-driven movement programme — needing a product that translated global brand energy into something locally authentic and accessible on the devices and networks people actually use.</p>
+    </div>
+    <div class="cs-block cs-did">
+      <div class="lbl">What I Did</div>
+      <ul>
+        <li>Designed the <strong>Shapa Soweto experience end-to-end</strong>, from concept to hi-fi.</li>
+        <li>Grounded the product in <strong>local community research</strong> and real-world context.</li>
+        <li>Balanced Nike brand expression with accessibility and performance.</li>
+        <li>Prototyped and validated flows directly with community users.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cs-visual">
+    <image-slot id="cs4-visual" placeholder="Drop Nike Shapa Soweto screens"></image-slot>
+    <div class="cap">Figure — Shapa Soweto community experience &amp; key flows</div>
+  </div>
+
+  <div class="cs-outcomes">
+    <div class="lbl">Key Outcomes</div>
+    <div class="oc-grid three">
+      <div class="oc"><div class="num">Local</div><div class="lab">Authentically grounded in community</div></div>
+      <div class="oc"><div class="num">Accessible</div><div class="lab">Designed for real devices &amp; networks</div></div>
+      <div class="oc"><div class="num">Validated</div><div class="lab">Tested with community users pre-build</div></div>
+    </div>
+  </div>
+
+  <div class="cs-tools">
+    <span class="tl">Tools</span>
+    <div class="tags">
+      <span class="tag">Figma</span>
+      <span class="tag">Adobe CS</span>
+      <span class="tag">Maze</span>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
